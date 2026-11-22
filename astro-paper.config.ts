@@ -35,7 +35,7 @@ export default defineAstroPaperConfig({
     },
     {
       name: "wechat",
-      url: "https://img.eurekaimer.icu/objects/default/b463e505-e743-4907-9ec6-9eba211aa5fb.webp",
+      url: "https://img.eurekaimer.icu/20261018100051-0024.webp",
       linkTitle: "WeChat QR code",
     },
     {
@@ -45,7 +45,7 @@ export default defineAstroPaperConfig({
     },
     {
       name: "qq",
-      url: "https://img.eurekaimer.icu/objects/default/a69390b0-3e05-41d0-906f-9ae66a96dd72.webp",
+      url: "https://img.eurekaimer.icu/20261018100054-0026.webp",
       linkTitle: "QQ QR code",
     },
     {
