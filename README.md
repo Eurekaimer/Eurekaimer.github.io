@@ -1,96 +1,55 @@
 # Eurekaimer
 
-[![Website](https://img.shields.io/badge/website-eurekaimer.icu-b91c1c?style=flat-square)](https://www.eurekaimer.icu/)
-[![Astro](https://img.shields.io/badge/Astro-6.4-BC52EE?style=flat-square&logo=astro&logoColor=white)](https://astro.build/)
-[![CI](https://img.shields.io/github/actions/workflow/status/Eurekaimer/Eurekaimer.github.io/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/Eurekaimer/Eurekaimer.github.io/actions/workflows/ci.yml)
+[![Website](https://img.shields.io/badge/website-eurekaimer.icu-0055cc?style=flat-square)](https://www.eurekaimer.icu/)
 [![Deploy](https://img.shields.io/github/actions/workflow/status/Eurekaimer/Eurekaimer.github.io/deploy.yml?branch=main&style=flat-square&label=Pages)](https://github.com/Eurekaimer/Eurekaimer.github.io/actions/workflows/deploy.yml)
 
-The source of my personal homepage, [www.eurekaimer.icu](https://www.eurekaimer.icu/). It is a small front door to my notes, projects, and interests, built with [Astro](https://astro.build/) and adapted from [AstroPaper](https://github.com/satnaing/astro-paper).
+Minimalist personal homepage ([www.eurekaimer.icu](https://www.eurekaimer.icu/)) written in pure native HTML5 and CSS—zero frameworks, zero build steps, zero `node_modules`.
 
-## Why Astro
+## Evolution: MkDocs → Zensical → Astro → Pure HTML
 
-I considered [Hugo](https://gohugo.io/), [MkDocs](https://www.mkdocs.org/), and [Jekyll](https://jekyllrb.com/) before choosing Astro.
+My personal site went through four stages before stripping away every unnecessary layer:
 
-- **Hugo** is exceptionally fast and well suited to conventional blogs, but Astro gives me a more familiar component model for shaping a distinctive homepage.
-- **MkDocs** remains an excellent choice for structured notes and documentation, which is why my notes live separately. A personal homepage, however, needs more freedom in layout and presentation.
-- **Jekyll** integrates naturally with GitHub Pages, but Astro offers a more modern TypeScript-based workflow and a broader component ecosystem.
-- **Astro** keeps the final site mostly static while allowing interactive features only where they are useful. That balance makes the site fast, maintainable, and easy to personalize.
+1. **MkDocs** — Where I started. Great for structured Markdown documentation, but awkward and heavy for a personal homepage.
+2. **Zensical** — Split my study notes into a dedicated [Notes](https://www.eurekaimer.icu/notes/) site powered by [Zensical](https://zensical.org/), freeing the root domain to be a lightweight front door.
+3. **Astro** — Adopted Astro (via AstroPaper) for component flexibility, yet a simple profile still dragged in 561 npm packages (`326 MB`), a TypeScript/Vite build pipeline, Tailwind CSS, and a client-side router script.
+4. **Pure HTML & CSS** — Inspired by [Fabrice Bellard](https://bellard.org/) (FFmpeg, QEMU, TCC) and his philosophy of radical minimalism and software longevity, I replaced the entire Astro stack with hand-written semantic HTML5 and a single ~220-line stylesheet.
 
-AstroPaper provides a restrained foundation; the content, visual identity, and page structure are customized for this site.
+## Performance: Astro vs. Pure HTML
 
-## Site map
+Measured locally against the compiled Astro `dist/` output on the same `ThreadingHTTPServer` (`127.0.0.1`, 5 warmup + 50 measured runs per route, gzip level 6):
 
-| Site                                       | Purpose                            |
-| ------------------------------------------ | ---------------------------------- |
-| [Main site](https://www.eurekaimer.icu/)   | Profile, projects, and links       |
-| [Notes](https://www.eurekaimer.icu/notes/) | Study notes and reference material |
+| Metric | Astro (`dist/`) | Pure HTML | Improvement |
+| :--- | :--- | :--- | :--- |
+| Dependencies | 561 npm packages (`326 MB`) | **0** | **-100%** |
+| Build time (`check && build`) | `5.68 s` | **0 s** | No build step |
+| Site size on disk | `5.0 MB` (97 files) | **44 KB** (5 files) | **-99.1%** |
+| `/` Local requests | 7 (3 waves) + 1 ext JS | **3** (2 waves) + 1 opt. font CSS | **-57% local reqs** |
+| `/` Total payload (raw / gzip) | `558.2 KB` / `463.3 KB` | **`27.0 KB`** / **`15.7 KB`** | **-96.6% gzip (29.6× smaller)** |
+| `/cv/` Total payload (raw / gzip) | `354.8 KB` / `271.0 KB` (`19.4 KB` JS) | **`10.6 KB`** / **`3.7 KB`** (**`0 B`** JS) | **-98.6% gzip (74.0× smaller)** |
+| `/` Local full waterfall (P50 / P95) | `4.42 ms` / `4.86 ms` | **`1.90 ms`** / **`2.04 ms`** | **2.33× faster** |
+| `/cv/` Local full waterfall (P50 / P95) | `3.74 ms` / `4.01 ms` | **`1.35 ms`** / **`1.44 ms`** | **2.77× faster** |
+| `/` Fast 4G / Slow 4G / 3G (est.) | `499.5 ms` / `2.82 s` / `5.96 s` | **`92.8 ms`** / **`380.1 ms`** / **`771.0 ms`** | **5.4×–7.7× faster** |
 
-## Editing the site
+> `assets/style.css` optionally imports `Kalam` headings from Google Fonts (with commented self-hosted `.woff2` rules for zero external requests); body text uses `Georgia, "Times New Roman", Times, serif` at 0-byte font cost.
 
-Page sources live directly in the root-level `pages/` directory. Astro uses the repository root as `srcDir`; `src/` holds the internal implementation, not route entry points.
+## Structure
 
 ```text
-pages/
-  index.astro       Homepage
-  about.md          Personal biography and website introduction
-  cv.md             Academic CV
-  friends.astro     Friends and link exchange
-  showcase.astro    Gallery
-  404.astro         Not-found page
-  robots.txt.ts     Robots endpoint
-src/
-  styles/           Fonts, typography, theme, and page-specific CSS
-  layouts/          Shared document and Markdown-page layouts
-  components/       Navigation and reusable UI
-  scripts/          Client-side behavior
-  content/posts/    Article content
-  assets/           Imported images and icons
-  utils/            Internal helpers
-public/             Static images and domain configuration
-content.config.ts   Astro content collections
+index.html          Homepage
+cv/index.html       Academic CV (0 B JS)
+source/index.html   Live HTML & CSS source viewer
+assets/style.css    Shared minimalist stylesheet
+assets/xiaoju.webp  Avatar (256x256 WebP)
+CNAME               Custom domain (www.eurekaimer.icu)
+robots.txt          Crawler rules
 ```
 
-Edit `pages/about.md` and `pages/cv.md` directly; their shared layout supplies the page title, navigation, and footer. The CV contains education, research interests, awards, skills, and CET-6, without GPA or coursework. The USTC M.S. entry is marked **planned**, September 2027–June 2030; update that status when appropriate. Its organization follows the identity, education, research-interest, and honors sections of [Jeffrey N. Jonkman's academic CV](https://www.grinnell.edu/sites/default/files/Jonkman%20CV.pdf), with personal facts drawn from the supplied CV and subsequent profile updates.
-
-Public pages use the pseudonym Eurekaimer and the site's public contact mailbox, including SEO descriptions. Notes links point to `/notes/`; this site does not link to the separate personal blog.
-
-Skills include Linux, Java, and Go; both profile pages list AI infrastructure, large language models, and distributed systems among the research interests. The homepage's Japanese image caption stays on one line with responsive font sizing in `src/styles/home.css`.
-
-### Typography
-
-Fonts are self-hosted through Fontsource; no runtime font CDN is required.
-
-- H1: Libertinus Serif Italic, large; navigation links keep their regular style.
-- H2/H3: Libertinus Serif Italic, progressively smaller.
-- H4–H6 and body: Libertinus Serif Regular.
-- All headings use weight 400; hierarchy comes from size, margins, and line height.
-- Strong and emphasized body text use the real italic face, not bold.
-- Code, preformatted text, keyboard input, and sample output use JetBrains Mono.
-- `font-synthesis: none` prevents synthetic bold and italic.
-
-Font imports are in `src/styles/fonts.css`, family tokens in `src/styles/theme.css`, and hierarchy rules in `src/styles/typography.css`.
-
-`src/styles/global.css` imports the font faces, theme, and typography as one shared stylesheet. `Layout.astro` loads its processed Vite `?url` asset with a `<link rel="stylesheet">`; the client router retains that loaded asset across pages instead of replacing it with cached development-time inline CSS. This keeps heading styles consistent during navigation without a manual refresh, while production still compiles Tailwind and bundles the font assets.
-
-## Development
+## Local Preview
 
 ```bash
-pnpm install
-pnpm run dev --host 0.0.0.0 --port 8001
+python3 -m http.server 8000
 ```
-
-Open [http://localhost:8001/](http://localhost:8001/), [About](http://localhost:8001/about/), or [Academic CV](http://localhost:8001/cv/).
-
-Before publishing, run:
-
-```bash
-pnpm run lint
-pnpm run format:check
-pnpm run build
-```
-
-The site is deployed to [GitHub Pages](https://pages.github.com/) through [GitHub Actions](https://github.com/features/actions).
 
 ## License
 
-The AstroPaper-derived theme code is available under the [MIT License](LICENSE). Original writing and media remain the property of their respective authors unless otherwise stated.
+Code is available under the [MIT License](LICENSE). Original writing and media remain the property of their respective authors.

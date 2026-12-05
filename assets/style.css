@@ -1,0 +1,222 @@
+@import url("https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap");
+
+/* Self-hosted option: remove @import above, put kalam-{400,700}.woff2 in assets/fonts/, and uncomment:
+@font-face { font-family: "Kalam"; font-style: normal; font-weight: 400; font-display: swap; src: url("./fonts/kalam-400.woff2") format("woff2"); }
+@font-face { font-family: "Kalam"; font-style: normal; font-weight: 700; font-display: swap; src: url("./fonts/kalam-700.woff2") format("woff2"); }
+*/
+
+:root {
+  --bg: #ffffff;
+  --text: #1a1a1a;
+  --muted: #5f6368;
+  --border: #e2e2e2;
+  --accent: #0055cc;
+  --accent-hover: #003d99;
+
+  --font-heading: "Kalam", system-ui, -apple-system, sans-serif;
+  --font-serif: Georgia, "Times New Roman", Times, serif;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-body: var(--font-serif);
+  /* Toggle body font: uncomment one of the lines below */
+  /* --font-body: var(--font-sans); */
+  /* --font-body: var(--font-heading); */
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 3.5rem;
+}
+
+h1, h2 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.25;
+}
+
+h1 { margin: 0; font-size: 2rem; }
+h3 { margin: 0; font-size: 1rem; font-weight: 600; }
+
+h2 {
+  margin: 2.25rem 0 0.9rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 1.35rem;
+}
+
+p { margin: 0 0 0.9rem; }
+p:last-child { margin-bottom: 0; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover, a:focus-visible { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 3px; }
+
+.date, .timeline-year {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.muted { color: var(--muted); }
+
+.person {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-style: italic;
+}
+
+/* Hero */
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.avatar {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  object-fit: cover;
+  display: block;
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-align: center;
+  line-height: 110px;
+}
+
+.hero-info { min-width: 0; }
+.tagline { margin: 0.25rem 0 0.75rem; color: var(--muted); }
+
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  font-size: 0.9375rem;
+}
+
+.hero-links a { display: inline-flex; align-items: center; gap: 0.35rem; }
+.hero-links svg { flex-shrink: 0; }
+
+/* News */
+.news-list { list-style: none; margin: 0; padding: 0; }
+
+.news-list li {
+  display: grid;
+  grid-template-columns: 6.8rem 1fr;
+  gap: 0.75rem;
+  align-items: baseline;
+  margin-bottom: 0.45rem;
+}
+
+/* Timeline */
+.timeline {
+  list-style: none;
+  margin: 0 0 0 0.35rem;
+  padding: 0.25rem 0 0.25rem 1.25rem;
+  border-left: 1px solid var(--border);
+}
+
+.timeline > li { position: relative; margin-bottom: 1.15rem; }
+.timeline > li:last-child { margin-bottom: 0; }
+
+.timeline > li::before {
+  content: "";
+  position: absolute;
+  left: -1.53rem;
+  top: 0.48rem;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.timeline-head, .cv-item-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+}
+
+.timeline-head { margin-bottom: 0.2rem; }
+
+/* Plain lists */
+.plain-list { margin: 0; padding-left: 1.15rem; }
+.plain-list li { margin-bottom: 0.45rem; }
+.plain-list li:last-child { margin-bottom: 0; }
+
+/* Guestbook */
+details.guestbook summary { color: var(--accent); cursor: pointer; display: inline-block; }
+details.guestbook summary:hover, details.guestbook summary:focus-visible {
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#giscus-container { margin-top: 1rem; }
+
+/* CV page */
+.back-link { display: inline-block; margin-bottom: 1.5rem; font-size: 0.9rem; }
+.cv-meta { margin-top: 0.35rem; color: var(--muted); font-size: 0.9375rem; }
+.cv-item { margin-bottom: 1.1rem; }
+.cv-item:last-child { margin-bottom: 0; }
+
+/* Source viewer */
+.source-file { margin-bottom: 1.25rem; }
+.source-file summary { color: var(--accent); cursor: pointer; font-family: var(--font-mono); font-size: 0.9375rem; }
+.source-file summary:hover, .source-file summary:focus-visible { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 3px; }
+.source-meta { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 0.8125rem; color: var(--muted); margin-left: 0.5rem; }
+.source-code {
+  margin: 0.5rem 0 0;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--border);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  tab-size: 2;
+}
+
+/* Footer */
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+@media (max-width: 520px) {
+  .hero { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .news-list li { grid-template-columns: 1fr; gap: 0.1rem; margin-bottom: 0.7rem; }
+}
+
+@media print {
+  @page { margin: 1.5cm; }
+  body { font-size: 11pt; color: #000000; }
+  .container { max-width: none; padding: 0; }
+  .no-print { display: none; }
+  h2, .cv-item, .timeline > li { break-inside: avoid; }
+  a { color: #000000; }
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Source — Eurekaimer</title>
+  <meta name="description" content="Plain HTML and CSS source code viewer for Eurekaimer's personal homepage.">
+  <meta name="author" content="Eurekaimer">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <main class="container">
+    <nav class="no-print" aria-label="Breadcrumb">
+      <a href="../" class="back-link">&larr; Back to Home</a>
+    </nav>
+
+    <header>
+      <h1>Source</h1>
+      <p class="cv-meta">
+        Zero-framework HTML5 &amp; CSS files fetched live from this site.
+        <a href="https://github.com/Eurekaimer/Eurekaimer.github.io">GitHub Repository &rarr;</a>
+      </p>
+    </header>
+
+    <section id="files">
+      <h2>Files</h2>
+
+      <details class="source-file" data-src="../index.html" open>
+        <summary>index.html<span class="source-meta"></span></summary>
+        <pre class="source-code"><code>Loading...</code></pre>
+      </details>
+
+      <details class="source-file" data-src="../cv/index.html">
+        <summary>cv/index.html<span class="source-meta"></span></summary>
+        <pre class="source-code"><code>Loading...</code></pre>
+      </details>
+
+      <details class="source-file" data-src="../assets/style.css">
+        <summary>assets/style.css<span class="source-meta"></span></summary>
+        <pre class="source-code"><code>Loading...</code></pre>
+      </details>
+
+      <noscript>
+        <p class="muted">
+          JavaScript is disabled. View raw files directly:
+          <a href="../index.html">index.html</a>,
+          <a href="../cv/index.html">cv/index.html</a>,
+          <a href="../assets/style.css">assets/style.css</a>.
+        </p>
+      </noscript>
+    </section>
+
+    <footer>
+      <span>Copyright 2024&ndash;2026 Eurekaimer</span>
+      <a href="https://github.com/Eurekaimer/Eurekaimer.github.io" class="no-print">GitHub Repo</a>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var blocks = document.querySelectorAll("details.source-file[data-src]");
+      blocks.forEach(function (block) {
+        var url = block.getAttribute("data-src");
+        var code = block.querySelector("code");
+        var meta = block.querySelector(".source-meta");
+        fetch(url, { cache: "no-cache" })
+          .then(function (res) {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.text();
+          })
+          .then(function (text) {
+            code.textContent = text;
+            var lines = text.split(/\r?\n/).length;
+            var bytes = new Blob([text]).size;
+            meta.textContent = "(" + lines + " lines \u00b7 " + bytes + " bytes)";
+          })
+          .catch(function (err) {
+            code.textContent = "Failed to load " + url + ": " + err.message;
+          });
+      });
+    })();
+  </script>
+</body>
+</html>
