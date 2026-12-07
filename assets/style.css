@@ -170,6 +170,19 @@ a:hover, a:focus-visible { color: var(--accent-hover); text-decoration-thickness
 .plain-list li { margin-bottom: 0.45rem; }
 .plain-list li:last-child { margin-bottom: 0; }
 
+/* Inline name list (homepage people sections) */
+.name-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem; }
+.more-links { margin-top: 0.75rem; font-size: 0.9375rem; display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; }
+
+/* People detail pages */
+.people-list { list-style: none; margin: 0; padding: 0; }
+.people-list > li { margin-bottom: 1.1rem; }
+.people-list > li:last-child { margin-bottom: 0; }
+.native { color: var(--muted); font-size: 0.9375rem; margin-left: 0.35rem; }
+.favorite { color: #c2185b; }
+a.favorite:hover, a.favorite:focus-visible { color: #8e0038; }
+.people-list p { margin: 0.4rem 0 0; }
+
 /* Guestbook */
 details.guestbook summary {
   color: var(--accent);

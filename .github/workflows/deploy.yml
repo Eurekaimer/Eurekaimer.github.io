@@ -28,7 +28,7 @@ jobs:
       - name: Assemble static site
         run: |
           mkdir -p _site
-          cp -r index.html cv source assets CNAME robots.txt .nojekyll _site/
+          cp -r index.html cv about admire like source assets CNAME robots.txt .nojekyll _site/
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
