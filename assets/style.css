@@ -282,9 +282,25 @@ footer {
 }
 
 /* ==========================================================================
-   Tablet & mobile (<= 1024px)
+   Narrow desktop window fallback (keeps original desktop UI without touch chrome)
    ========================================================================== */
-@media (max-width: 1024px) {
+@media (max-width: 520px) and (hover: hover) {
+  .hero {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "avatar"
+      "title"
+      "tagline"
+      "links";
+    row-gap: 0.5rem;
+  }
+  .news-list li { grid-template-columns: 1fr; gap: 0.1rem; margin-bottom: 0.7rem; }
+}
+
+/* ==========================================================================
+   Touch tablet & mobile only (never alters desktop mouse/trackpad layouts)
+   ========================================================================== */
+@media (hover: none) and (pointer: coarse) and (max-width: 1180px) {
   .mobile-nav {
     display: block;
     position: sticky;
@@ -522,9 +538,9 @@ footer {
 }
 
 /* ==========================================================================
-   Tablet: 641px - 1024px
+   Touch tablet: 641px - 1180px
    ========================================================================== */
-@media (min-width: 641px) and (max-width: 1024px) {
+@media (hover: none) and (pointer: coarse) and (min-width: 641px) and (max-width: 1180px) {
   body { font-size: 16.5px; line-height: 1.7; }
 
   .container { max-width: 780px; padding: 2rem 2rem 3.5rem; }
@@ -582,9 +598,9 @@ footer {
 }
 
 /* ==========================================================================
-   Mobile: <= 640px
+   Touch mobile: <= 640px
    ========================================================================== */
-@media (max-width: 640px) {
+@media (hover: none) and (pointer: coarse) and (max-width: 640px) {
   .container {
     padding: 1.35rem max(1rem, env(safe-area-inset-right)) 3rem max(1rem, env(safe-area-inset-left));
   }
@@ -684,8 +700,8 @@ footer {
   details.source-file .source-code { max-height: 55vh; font-size: 0.78rem; }
 }
 
-/* Very narrow phones */
-@media (max-width: 380px) {
+/* Very narrow touch phones */
+@media (hover: none) and (pointer: coarse) and (max-width: 380px) {
   .avatar { width: 64px; height: 64px; line-height: 62px; }
   .hero h1 { font-size: 1.45rem; }
   footer { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
