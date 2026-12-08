@@ -12,6 +12,17 @@
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
+  <nav class="mobile-nav no-print" aria-label="Page navigation">
+    <div class="mobile-nav-scroll">
+      <a href="../" class="mobile-nav-home">&larr; Home</a>
+      <a href="../about/">About</a>
+      <a href="../cv/" aria-current="page">CV</a>
+      <a href="../admire/">Admire</a>
+      <a href="../like/">Like</a>
+      <a href="../source/">Source</a>
+    </div>
+  </nav>
+
   <main class="container">
     <nav class="no-print" aria-label="Breadcrumb">
       <a href="../" class="back-link">&larr; Back to Home</a>
@@ -21,9 +32,11 @@
       <h1>Eurekaimer</h1>
       <p class="cv-meta">
         School of Statistics and Data Science, Nankai University<br>
-        <a href="mailto:2507983039@qq.com">2507983039@qq.com</a> &middot;
-        <a href="https://github.com/Eurekaimer">GitHub</a> &middot;
-        <a href="https://www.eurekaimer.icu/notes/">Notes</a>
+        <span class="cv-contact">
+          <a href="mailto:2507983039@qq.com">2507983039@qq.com</a> <span class="cv-sep" aria-hidden="true">&middot;</span>
+          <a href="https://github.com/Eurekaimer">GitHub</a> <span class="cv-sep" aria-hidden="true">&middot;</span>
+          <a href="https://www.eurekaimer.icu/notes/">Notes</a>
+        </span>
       </p>
     </header>
 
